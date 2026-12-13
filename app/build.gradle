@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application' version '8.10.1'
+    id 'org.jetbrains.kotlin.android' version '2.1.20'
+}
+android {
+    namespace 'kr.tempo.workout'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'kr.tempo.workout'
+        minSdk 28
+        targetSdk 36
+        versionCode 6
+        versionName '1.5'
+    }
+    def signingDir = new File(System.getProperty('user.home'), '.android/tempo-release')
+    if (new File(signingDir, 'upload.p12').exists()) {
+        signingConfigs {
+            release {
+                storeFile new File(signingDir, 'upload.p12')
+                storePassword new File(signingDir, 'signing-password').text.trim()
+                keyAlias 'tempo'
+                keyPassword storePassword
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.release
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
