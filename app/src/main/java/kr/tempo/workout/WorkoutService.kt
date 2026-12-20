@@ -61,8 +61,7 @@ class WorkoutService : Service() {
         if (state.popupPending && power.isInteractive && !getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
             restOverlay.show(
                 clockText(state.elapsed(now) / 1000),
-                onPresented = { if (state.takeRestVibration()) signalRestEnd() },
-                onFinished = state::popupShown
+                onPresented = { if (state.markPopupPresented()) signalRestEnd() }
             )
         }
         val key = "${state.remaining(now)}:${state.deadline}:${state.locked>=0 && now-state.locked>=10000}"

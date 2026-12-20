@@ -27,13 +27,14 @@ class Session(context: Context) {
     val start get() = prefs.getLong("start", 0)
     val locked get() = prefs.getLong("lock", -1)
     val deadline get() = prefs.getLong("endRest", 0)
-    val popupPending get() = prefs.getBoolean("popupPending", false)
-    fun takeRestVibration(): Boolean {
-        if (!popupPending || prefs.getBoolean("restVibrated", false)) return false
-        prefs.edit().putBoolean("restVibrated", true).apply()
+    // Older versions recorded vibration when the first frame was presented.
+    val popupPending get() = prefs.getBoolean("popupPending", false) &&
+        !prefs.getBoolean("restVibrated", false)
+    fun markPopupPresented(): Boolean {
+        if (!popupPending) return false
+        prefs.edit().remove("popupPending").apply()
         return true
     }
-    fun popupShown() { prefs.edit().remove("popupPending").apply() }
     val restLength get() = prefs.getInt("length", 90)
     var setting: Int
         get() = prefs.getInt("setting", 90)

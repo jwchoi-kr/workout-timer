@@ -23,7 +23,7 @@ internal class RestOverlay(private val context: Context) {
     private var visible: View? = null
     private var timeout: Runnable? = null
 
-    fun show(elapsed: String, onPresented: () -> Unit, onFinished: () -> Unit) {
+    fun show(elapsed: String, onPresented: () -> Unit) {
         if (visible != null || !Settings.canDrawOverlays(context)) return
         val card = RestCard(context, elapsed).apply {
             contentDescription = "다음 세트. 전체 운동 시간 $elapsed"
@@ -50,10 +50,7 @@ internal class RestOverlay(private val context: Context) {
         val presented = Runnable {
             if (visible !== card) return@Runnable
             val end = Runnable {
-                if (visible === card) {
-                    dismiss()
-                    onFinished()
-                }
+                if (visible === card) dismiss()
             }
             timeout = end
             handler.postDelayed(end, 5000)
